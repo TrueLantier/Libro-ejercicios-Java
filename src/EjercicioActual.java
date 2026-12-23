@@ -5,24 +5,7 @@ public class EjercicioActual {
         int[] tabla = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         System.out.println(búsquedaBinaria(tabla, 3, 0, tabla.length-1));
 
-        int V = 0;
-        int PN = 1, PB = 1;
-        int TN = 5, TB = 5;
-        //int CN
-        int AN = 3, AB = 3;
-        int DN = 9, DB = 9;
-        int RN = 10, RB = 10;
 
-        int[][] tablero = {
-                { DB, V, V, V, V, V, V, RN },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-                { V, V, V, V, V, V, V, V },
-        };
 
     }
 
