@@ -13,52 +13,92 @@ public class Ajedrez {
     private static int filaRey;
     private static int columnaRey;
 
+    private static int V = 0;
+    private static int PN = 11, PB = 1;
+    private static int TN = 15, TB = 5;
+    private static int CN = 12, CB = 2; // Por el bien de la trama.
+    private static int AN = 13, AB = 3;
+    private static int DN = 19, DB = 9;
+    private static int RN = 20, RB = 10;
+    private static int[] posRey;
+
     public static void asignarTablero(int[][] tablero) {
         Ajedrez.tablero = tablero;
     }
 
     public static boolean encontrarReyNegro() {
-        for (int[] ints : tablero) {
+        for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero.length; j++) {
-                if (ints[j] == 20) {
+                if (tablero[i][j] == RN) {
+                    posRey = new int[2];
+                    posRey[0] = i;
+                    posRey[1] = j;
                     return true;
                 }
             }
         }
+        System.out.println("No hay rey negro.");
         return false;
     }
 
-    public static boolean amenazaTorre() {
+    public static boolean reyAmenazado() {
+        if (!encontrarReyNegro()) {
+            return false;
+        }
 
+        amenazaTorre();
 
-        return false;
+        return true;
+    }
+
+    public static void amenazaTorre() {
+        int[] torreUno = new int[2];
+        int[] torreDos = new int[2];
+        int contador = 1;
+
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (tablero[i][j] == TB && contador==1) {
+                    torreUno[0] = i;
+                    torreUno[1] = j;
+                    ++contador;
+                    continue;
+                }
+                if (tablero[i][j] == TB && contador==2) {
+                    torreDos[0] = i;
+                    torreDos[1] = j;
+                }
+            }
+        }
+
+        if (torreUno[0] == posRey[0] || torreDos[0] == posRey[0]) {
+            System.out.println("Torre amenaza al Rey --> Filas.");
+        }
+
+        if (torreUno[1] == posRey[1] || torreDos[1] == posRey[1]) {
+            System.out.println("Torre amenaza al Rey --> Columnas.");
+        }
     }
 
     public static boolean amenazaPeón() {
         return false;
     }
 
-    public static boolean reyAmenazado() {
-        if (!encontrarReyNegro()) {
-            System.out.println("No hay rey negro.");
-            return false;
-        }
-
-        return true;
-    }
-
     private static int[] encontrarFicha(int num) {
         int[] posiciones = new int[2];
         switch (num){
-            case 11:
+            case 1:
                 for (int i = 0; i < tablero.length; i++) {
                     for (int j = 0; j < tablero.length; j++) {
-                        if (tablero[i][j] == 11) {
+                        if (tablero[i][j] == 1) {
                             posiciones[0] = i;
                             posiciones[1] = j;
                         }
                     }
                 }
+                break;
+            case 5:
+
         }
 
         return posiciones;

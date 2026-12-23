@@ -2,13 +2,13 @@ package ajedrez;
 
 public class Test {
     // El negro vale +10 para diferenciar.
-    int V = 0;
-    int PN = 11, PB = 1;
-    int TN = 15, TB = 5;
-    int CN = 12, CB = 2; // Por el bien de la trama.
-    int AN = 13, AB = 3;
-    int DN = 19, DB = 9;
-    int RN = 20, RB = 10;
+    private static int V = 0;
+    private static int PN = 11, PB = 1;
+    private static int TN = 15, TB = 5;
+    private static int CN = 12, CB = 2; // Por el bien de la trama.
+    private static int AN = 13, AB = 3;
+    private static int DN = 19, DB = 9;
+    private static int RN = 20, RB = 10;
 
     int[][] tablero = {
             { V, V, V, V, V, V, V, V },
@@ -38,15 +38,15 @@ public class Test {
     // =========================================================================
 // CASO 2: Torre blanca en misma fila -> Esperado: true
 // =========================================================================
-    int[][] tablero2 = {
+    public static int[][] tablero2 = {
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { TB, V, V, V, RN, V, V, V },
+            { V, V, V, V, RN, V, V, TB },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { V, V, V, V, V, V, V, V }
+            { V, V, V, V, TB, V, V, V }
     };
 
     // =========================================================================
