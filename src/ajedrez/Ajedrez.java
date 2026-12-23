@@ -2,6 +2,8 @@ package ajedrez;
 
 /** Se asume que el tablero se entregará correctamente. */
 
+import java.util.Arrays;
+
 /**
  * DUF que toma una tabla bidimensional de enteros, representando un tablero de ajedrez. Disponemos
  * de las constantes PB (peón blanco), TN (torre negra), etc. (P, T, C, A, R, D). Dicho módulo debe
@@ -41,14 +43,15 @@ public class Ajedrez {
         return false;
     }
 
-    public static boolean reyAmenazado() {
+    public static void reyAmenazado() {
         if (!encontrarReyNegro()) {
-            return false;
+            return;
         }
 
+        amenazaPeón();
         amenazaTorre();
 
-        return true;
+
     }
 
     public static void amenazaTorre() {
@@ -72,16 +75,24 @@ public class Ajedrez {
         }
 
         if (torreUno[0] == posRey[0] || torreDos[0] == posRey[0]) {
-            System.out.println("Torre amenaza al Rey --> Filas.");
+            if (hayBloqueoFila(torreUno, posRey) || hayBloqueoFila(torreDos, posRey)) {
+                // Defecto de diseño.
+            }   else {
+                System.out.println("Torre amenaza al Rey --> Filas.");
+            }
         }
 
         if (torreUno[1] == posRey[1] || torreDos[1] == posRey[1]) {
-            System.out.println("Torre amenaza al Rey --> Columnas.");
+            if (hayBloqueoColumna(torreUno, posRey) || hayBloqueoColumna(torreDos, posRey)) {
+                // Defecto de diseño.
+            }   else {
+                System.out.println("Torre amenaza al Rey --> Columnas.");
+            }
         }
     }
 
-    public static boolean amenazaPeón() {
-        return false;
+    public static void amenazaPeón() {
+
     }
 
     private static int[] encontrarFicha(int num) {
@@ -111,6 +122,21 @@ public class Ajedrez {
 
         for (int i = cMenor+1; i < cMayor; i++) {
             if (tablero[fila][i] != 0) {
+                System.out.println("Hay bloqueo fila.");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hayBloqueoColumna(int[] posFicha, int[] posRey) {
+        int fMenor = Math.min(posFicha[0], posRey[0]);
+        int fMayor = Math.max(posFicha[0], posRey[0]);
+        int columna = posFicha[1];
+
+        for (int i = fMenor+1; i < fMayor; i++) {
+            if (tablero[i][columna] != 0) {
+                System.out.println("Hay bloqueo columna.");
                 return true;
             }
         }
