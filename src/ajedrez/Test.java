@@ -95,12 +95,12 @@ public class Test {
 // CASO 6: Peón blanco atacando en diagonal -> Esperado: true
 // =========================================================================
     public static int[][] tablero6 = {
+            { V, RN, V, V, V, V, V, V },
+            { PB, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { V, V, V, V, V, V, V, V },
-            { V, V, V, RN, V, V, V, V },
-            { V, V, PB, V, V, V, V, V },
-            { V, V, V, V, V, V, V, V },
+            { V, RN, V, V, V, V, V, V },
+            { PB, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V }
     };

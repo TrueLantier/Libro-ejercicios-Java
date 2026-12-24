@@ -54,10 +54,31 @@ public class Ajedrez {
 
     }
 
+    /** Se asume un tablero blancas abajo y negras arriba. */
+    public static void amenazaPeón() {
+        for (int i = 0; i < tablero.length; i++) {
+            if (tablero[7][i] == PB) {
+                System.out.println("Forma imposible, peones blancos en posición incorrecta.");
+            }
+        }
+
+        for (int i = tablero.length-2; i > 0; i--) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (tablero[i][j] == PB) {
+                    if ( j == 0 && (posRey[0] == i-1) && (posRey[1] == j+1) ){
+                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println(i + " " + j);
+                    }
+                }
+            }
+        }
+    }
+
     public static void amenazaTorre() {
-        int[] torreUno = new int[2];
-        int[] torreDos = new int[2];
+        int[] torreUno = {-1, -1};
+        int[] torreDos = {-1, -1};
         int contador = 1;
+        boolean hayTorre = false;
 
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero.length; j++) {
@@ -65,6 +86,7 @@ public class Ajedrez {
                     torreUno[0] = i;
                     torreUno[1] = j;
                     ++contador;
+                    hayTorre = true;
                     continue;
                 }
                 if (tablero[i][j] == TB && contador==2) {
@@ -74,25 +96,50 @@ public class Ajedrez {
             }
         }
 
-        if (torreUno[0] == posRey[0] || torreDos[0] == posRey[0]) {
-            if (hayBloqueoFila(torreUno, posRey) || hayBloqueoFila(torreDos, posRey)) {
-                // Defecto de diseño.
-            }   else {
+        if (hayTorre) {
+            if (!hayBloqueoFila(torreUno, posRey) && (torreUno[0] == posRey[0])) {
                 System.out.println("Torre amenaza al Rey --> Filas.");
+                System.out.println(Arrays.toString(torreUno));
             }
-        }
-
-        if (torreUno[1] == posRey[1] || torreDos[1] == posRey[1]) {
-            if (hayBloqueoColumna(torreUno, posRey) || hayBloqueoColumna(torreDos, posRey)) {
-                // Defecto de diseño.
-            }   else {
+            if (!hayBloqueoFila(torreDos, posRey) && (torreDos[0] == posRey[0])) {
+                System.out.println("Torre amenaza al Rey --> Filas.");
+                System.out.println(Arrays.toString(torreDos));
+            }
+            if (!hayBloqueoColumna(torreUno, posRey) && (torreUno[1] == posRey[1])) {
                 System.out.println("Torre amenaza al Rey --> Columnas.");
+                System.out.println(Arrays.toString(torreUno));
             }
+            if (!hayBloqueoColumna(torreDos, posRey) && (torreDos[1] == posRey[1])) {
+                System.out.println("Torre amenaza al Rey --> Columnas.");
+                System.out.println(Arrays.toString(torreDos));
+            }
+
+
+//            if (torreUno[0] == posRey[0] || torreDos[0] == posRey[0]) {
+//                if (!hayBloqueoFila(torreUno, posRey)) {
+//                }
+//                if (!hayBloqueoFila(torreDos, posRey)) {
+//                    System.out.println("Torre amenaza al Rey --> Filas.");
+//                    System.out.println(Arrays.toString(torreUno));
+//                }
+//
+////            if (hayBloqueoFila(torreUno, posRey) || hayBloqueoFila(torreDos, posRey)) {
+////                // Defecto de diseño.
+////            }   else {
+////                System.out.println("Torre amenaza al Rey --> Filas.");
+////                System.out.println(Arrays.toString(torreUno));
+////            }
+//            }
+//
+//            if (torreUno[1] == posRey[1] || torreDos[1] == posRey[1]) {
+//                if (hayBloqueoColumna(torreUno, posRey) || hayBloqueoColumna(torreDos, posRey)) {
+//                    // Defecto de diseño.
+//                }   else {
+//                    System.out.println("Torre amenaza al Rey --> Columnas.");
+//                    System.out.println(Arrays.toString(torreDos));
+//                }
+//            }
         }
-    }
-
-    public static void amenazaPeón() {
-
     }
 
     private static int[] encontrarFicha(int num) {
