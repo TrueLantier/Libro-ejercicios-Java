@@ -29,22 +29,27 @@ public class Ajedrez {
     }
 
     public static boolean encontrarReyNegro() {
+        boolean hayRey = false;
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero.length; j++) {
                 if (tablero[i][j] == RN) {
+                    if (hayRey) {
+                        System.out.println("Hay 2 reyes negros.");
+                        return false;
+                    }
                     posRey = new int[2];
                     posRey[0] = i;
                     posRey[1] = j;
-                    return true;
+                    hayRey = true;
                 }
             }
         }
-        System.out.println("No hay rey negro.");
-        return false;
+        return hayRey;
     }
 
     public static void reyAmenazado() {
         if (!encontrarReyNegro()) {
+            System.out.println("No hay rey negro.");
             return;
         }
 
@@ -67,7 +72,15 @@ public class Ajedrez {
                 if (tablero[i][j] == PB) {
                     if ( j == 0 && (posRey[0] == i-1) && (posRey[1] == j+1) ){
                         System.out.println("Peón amenaza al Rey.");
-                        System.out.println(i + " " + j);
+                        System.out.println("Peón --> " + i + " " + j);
+                    }
+                    if ( j == 7 && (posRey[0] == i-1) && (posRey[1] == j-1) ){
+                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println("Peón --> " + i + " " + j);
+                    }
+                    if ( (j>0 && j<7) && (posRey[0] == i-1) && ((posRey[1]== j+1) || (posRey[1]== j-1))) {
+                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println("Peón --> " + i + " " + j);
                     }
                 }
             }
@@ -113,33 +126,32 @@ public class Ajedrez {
                 System.out.println("Torre amenaza al Rey --> Columnas.");
                 System.out.println(Arrays.toString(torreDos));
             }
-
-
-//            if (torreUno[0] == posRey[0] || torreDos[0] == posRey[0]) {
-//                if (!hayBloqueoFila(torreUno, posRey)) {
-//                }
-//                if (!hayBloqueoFila(torreDos, posRey)) {
-//                    System.out.println("Torre amenaza al Rey --> Filas.");
-//                    System.out.println(Arrays.toString(torreUno));
-//                }
-//
-////            if (hayBloqueoFila(torreUno, posRey) || hayBloqueoFila(torreDos, posRey)) {
-////                // Defecto de diseño.
-////            }   else {
-////                System.out.println("Torre amenaza al Rey --> Filas.");
-////                System.out.println(Arrays.toString(torreUno));
-////            }
-//            }
-//
-//            if (torreUno[1] == posRey[1] || torreDos[1] == posRey[1]) {
-//                if (hayBloqueoColumna(torreUno, posRey) || hayBloqueoColumna(torreDos, posRey)) {
-//                    // Defecto de diseño.
-//                }   else {
-//                    System.out.println("Torre amenaza al Rey --> Columnas.");
-//                    System.out.println(Arrays.toString(torreDos));
-//                }
-//            }
         }
+    }
+
+    public static void amenazaAlfil() {
+        int[] alfilUno = {-1, -1};
+        int[] alfilDos = {-1, -1};
+        int contador = 1;
+        boolean hayAlfil = false;
+
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (tablero[i][j] == AB && contador==1) {
+                    alfilUno[0] = i;
+                    alfilUno[1] = j;
+                    ++contador;
+                    hayAlfil = true;
+                    continue;
+                }
+                if (tablero[i][j] == AB && contador==2) {
+                    alfilDos[0] = i;
+                    alfilDos[1] = j;
+                }
+            }
+        }
+
+
     }
 
     private static int[] encontrarFicha(int num) {
@@ -187,6 +199,12 @@ public class Ajedrez {
                 return true;
             }
         }
+        return false;
+    }
+
+    private static boolean hayBloqueoDiagonal(int[] posFicha, int[] posRey) {
+
+
         return false;
     }
 }
