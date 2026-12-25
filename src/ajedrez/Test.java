@@ -67,10 +67,10 @@ public class Test {
 // CASO 4: Dama blanca en vertical -> Esperado: true
 // =========================================================================
     public static int[][] tablero4 = {
-            { V, V, V, V, V, DB, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { V, V, V, V, V, RN, V, V },
+            { V, V, V, V, V, V, V, V },
+            { DB, V, V, V, V, RN, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
