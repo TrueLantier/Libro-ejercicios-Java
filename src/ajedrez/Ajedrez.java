@@ -55,7 +55,7 @@ public class Ajedrez {
 
         amenazaPeón();
         amenazaTorre();
-
+        amenazaAlfil();
 
     }
 
@@ -71,15 +71,15 @@ public class Ajedrez {
             for (int j = 0; j < tablero.length; j++) {
                 if (tablero[i][j] == PB) {
                     if ( j == 0 && (posRey[0] == i-1) && (posRey[1] == j+1) ){
-                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println("Peón amenaza al Rey: " + Arrays.toString(posRey));
                         System.out.println("Peón --> " + i + " " + j);
                     }
                     if ( j == 7 && (posRey[0] == i-1) && (posRey[1] == j-1) ){
-                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println("Peón amenaza al Rey: " + Arrays.toString(posRey));
                         System.out.println("Peón --> " + i + " " + j);
                     }
                     if ( (j>0 && j<7) && (posRey[0] == i-1) && ((posRey[1]== j+1) || (posRey[1]== j-1))) {
-                        System.out.println("Peón amenaza al Rey.");
+                        System.out.println("Peón amenaza al Rey: " + Arrays.toString(posRey));
                         System.out.println("Peón --> " + i + " " + j);
                     }
                 }
@@ -111,20 +111,20 @@ public class Ajedrez {
 
         if (hayTorre) {
             if (!hayBloqueoFila(torreUno, posRey) && (torreUno[0] == posRey[0])) {
-                System.out.println("Torre amenaza al Rey --> Filas.");
-                System.out.println(Arrays.toString(torreUno));
+                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Torre --> " + Arrays.toString(torreUno));
             }
             if (!hayBloqueoFila(torreDos, posRey) && (torreDos[0] == posRey[0])) {
-                System.out.println("Torre amenaza al Rey --> Filas.");
-                System.out.println(Arrays.toString(torreDos));
+                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Torre --> " + Arrays.toString(torreDos));
             }
             if (!hayBloqueoColumna(torreUno, posRey) && (torreUno[1] == posRey[1])) {
-                System.out.println("Torre amenaza al Rey --> Columnas.");
-                System.out.println(Arrays.toString(torreUno));
+                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Torre --> " + Arrays.toString(torreUno));
             }
             if (!hayBloqueoColumna(torreDos, posRey) && (torreDos[1] == posRey[1])) {
-                System.out.println("Torre amenaza al Rey --> Columnas.");
-                System.out.println(Arrays.toString(torreDos));
+                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Torre --> " + Arrays.toString(torreDos));
             }
         }
     }
@@ -151,9 +151,19 @@ public class Ajedrez {
             }
         }
 
+        if (hayAlfil) {
+            jaqueAlfil(alfilUno);
+            if (alfilDos[0] != -1) {
+                jaqueAlfil(alfilDos);
+            }
+        }
+    }
+
+    public static void amenazaDama() {
 
     }
 
+    @Deprecated
     private static int[] encontrarFicha(int num) {
         int[] posiciones = new int[2];
         switch (num){
@@ -180,7 +190,7 @@ public class Ajedrez {
         int fila = posFicha[0];
 
         for (int i = cMenor+1; i < cMayor; i++) {
-            if (tablero[fila][i] != 0) {
+            if (tablero[fila][i] != V) {
                 System.out.println("Hay bloqueo fila.");
                 return true;
             }
@@ -194,7 +204,7 @@ public class Ajedrez {
         int columna = posFicha[1];
 
         for (int i = fMenor+1; i < fMayor; i++) {
-            if (tablero[i][columna] != 0) {
+            if (tablero[i][columna] != V) {
                 System.out.println("Hay bloqueo columna.");
                 return true;
             }
@@ -202,9 +212,70 @@ public class Ajedrez {
         return false;
     }
 
-    private static boolean hayBloqueoDiagonal(int[] posFicha, int[] posRey) {
-
+    private static boolean hayBloqueoDiagonal(int posUno, int posDos) {
+        if (tablero[posUno][posDos] != V && tablero[posUno][posDos] != RN) {
+            System.out.println("Hay bloqueo diagonal.");
+            return true;
+        }
 
         return false;
+    }
+
+    private static void jaqueAlfil(int[] alfil) {
+        int i = alfil[0];
+        int j = alfil[1];
+        while (i < tablero.length && j < tablero.length) {
+            if (hayBloqueoDiagonal(i-1, j+1)) {
+                break;
+            }
+            if (i-1 == posRey[0] && j+1 == posRey[1]) {
+                System.out.println("Alfil amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Alfil --> " + Arrays.toString(alfil));
+            }
+            i--;
+            j++;
+        }
+
+        i = alfil[0];
+        j = alfil[1];
+        while (i < tablero.length && j < tablero.length) {
+            if (hayBloqueoDiagonal(i+1, j+1)) {
+                break;
+            }
+            if (i+1 == posRey[0] && j+1 == posRey[1]) {
+                System.out.println("Alfil amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Alfil --> " + Arrays.toString(alfil));
+            }
+            i++;
+            j++;
+        }
+
+        i = alfil[0];
+        j = alfil[1];
+        while (i < tablero.length && j < tablero.length) {
+            if (hayBloqueoDiagonal(i-1, j-1)) {
+                break;
+            }
+            if (i-1 == posRey[0] && j-1 == posRey[1]) {
+                System.out.println("Alfil amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Alfil --> " + Arrays.toString(alfil));
+            }
+            i--;
+            j--;
+        }
+
+        i = alfil[0];
+        j = alfil[1];
+        while (i < tablero.length && j < tablero.length) {
+            if (hayBloqueoDiagonal(i+1, j-1)) {
+                break;
+            }
+            if (i+1 == posRey[0] && j-1 == posRey[1]) {
+                System.out.println("Alfil amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Alfil --> " + Arrays.toString(alfil));
+            }
+            i++;
+            j--;
+        }
     }
 }

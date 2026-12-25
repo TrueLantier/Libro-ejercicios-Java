@@ -54,12 +54,12 @@ public class Test {
 // =========================================================================
     public static int[][] tablero3 = {
             { V, V, V, V, V, V, V, V },
-            { V, AB, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
+            { V, V, V, V, V, V, AB, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, RN, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { V, V, V, V, V, V, V, V },
+            { V, V, V, V, V, V, AB, V },
             { V, V, V, V, V, V, V, V }
     };
 
