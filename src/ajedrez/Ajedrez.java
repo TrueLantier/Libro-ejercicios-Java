@@ -126,17 +126,20 @@ public class Ajedrez {
                 System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
                 System.out.println("Torre --> " + Arrays.toString(torreUno));
             }
-            if (!hayBloqueoFila(torreDos, posRey) && (torreDos[0] == posRey[0])) {
-                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
-                System.out.println("Torre --> " + Arrays.toString(torreDos));
-            }
             if (!hayBloqueoColumna(torreUno, posRey) && (torreUno[1] == posRey[1])) {
                 System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
                 System.out.println("Torre --> " + Arrays.toString(torreUno));
             }
-            if (!hayBloqueoColumna(torreDos, posRey) && (torreDos[1] == posRey[1])) {
-                System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
-                System.out.println("Torre --> " + Arrays.toString(torreDos));
+
+            if (torreDos[0] != -1) {
+                if (!hayBloqueoFila(torreDos, posRey) && (torreDos[0] == posRey[0])) {
+                    System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                    System.out.println("Torre --> " + Arrays.toString(torreDos));
+                }
+                if (!hayBloqueoColumna(torreDos, posRey) && (torreDos[1] == posRey[1])) {
+                    System.out.println("Torre amenaza al Rey: " + Arrays.toString(posRey));
+                    System.out.println("Torre --> " + Arrays.toString(torreDos));
+                }
             }
         }
     }
@@ -197,8 +200,6 @@ public class Ajedrez {
     }
 
     public static void amenazaCaballo() {
-        int[][] jugadasUno = new int[8][2];
-        int[][] jugadasDos = new int[8][2];
         int[] caballoUno = {-1, -1};
         int[] caballoDos = {-1, -1};
         int contador = 1;
@@ -350,7 +351,6 @@ public class Ajedrez {
     }
 
     private static void jaqueCaballo(int[] caballo) {
-        // Ver si las posiciones de los caballos coincide con la del rey.
         int i = caballo[0];
         int j = caballo[1];
 
@@ -372,7 +372,6 @@ public class Ajedrez {
             if (posición[0] == posRey[0] && posición[1] == posRey[1]) {
                 System.out.println("Caballo" + " amenaza al Rey: " + Arrays.toString(posRey));
                 System.out.println("Caballo" + " --> " + Arrays.toString(caballo));
-
             }
         }
     }
