@@ -2,13 +2,13 @@ package ajedrez;
 
 /** Se asume que el tablero se entregará correctamente. */
 
-import java.util.Arrays;
-
 /**
  * DUF que toma una tabla bidimensional de enteros, representando un tablero de ajedrez. Disponemos
  * de las constantes PB (peón blanco), TN (torre negra), etc. (P, T, C, A, R, D). Dicho módulo debe
  * devolver un valor booleano, que indique si el rey negro está amenazado.
  */
+
+import java.util.Arrays;
 
 public class Ajedrez {
     private static int[][] tablero;
@@ -219,9 +219,9 @@ public class Ajedrez {
         }
 
         if (contador == 2) {
-            jaqueCaballo(caballoUno, jugadasUno);
+            jaqueCaballo(caballoUno);
             if (caballoDos[0] != -1) {
-                jaqueCaballo(caballoDos, jugadasDos);
+                jaqueCaballo(caballoDos);
             }
         }
     }
@@ -349,7 +349,31 @@ public class Ajedrez {
         }
     }
 
-    private static void jaqueCaballo(int[] caballo, int[][] jugadas) {
+    private static void jaqueCaballo(int[] caballo) {
         // Ver si las posiciones de los caballos coincide con la del rey.
+        int i = caballo[0];
+        int j = caballo[1];
+
+        int[][] posiciones = {
+                {i-2, j-1},
+                {i-2, j+1},
+                {i-1, j-2},
+                {i+1, j-2},
+                {i+2, j-1},
+                {i+2, j+1},
+                {i-1, j+2},
+                {i+1, j+2}
+        };
+
+        for (int[] posición: posiciones) {
+            if (posición[0] < 0 || posición[0] > 7 || posición[1] < 0 || posición[1] > 7) {
+                continue;
+            }
+            if (posición[0] == posRey[0] && posición[1] == posRey[1]) {
+                System.out.println("Caballo" + " amenaza al Rey: " + Arrays.toString(posRey));
+                System.out.println("Caballo" + " --> " + Arrays.toString(caballo));
+
+            }
+        }
     }
 }
