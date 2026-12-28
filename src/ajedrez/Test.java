@@ -70,9 +70,9 @@ public class Test {
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V },
-            { DB, V, V, V, V, RN, V, V },
+            { V, V, V, V, V, RN, V, V },
             { V, V, V, V, V, V, V, V },
-            { V, V, V, V, V, V, V, V },
+            { V, V, V, DB, V, V, V, V },
             { V, V, V, V, V, V, V, V },
             { V, V, V, V, V, V, V, V }
     };

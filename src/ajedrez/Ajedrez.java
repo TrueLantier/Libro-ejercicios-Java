@@ -66,8 +66,9 @@ public class Ajedrez {
         }
 
         amenazaPeón();
-        amenazaTorre();
+        amenazaCaballo();
         amenazaAlfil();
+        amenazaTorre();
         amenazaDama();
 
     }
@@ -191,8 +192,37 @@ public class Ajedrez {
                 System.out.println("Dama amenaza al Rey: " + Arrays.toString(posRey));
                 System.out.println("Dama --> " + Arrays.toString(dama));
             }
-
             jaqueDiagonal(dama, "Dama");
+        }
+    }
+
+    public static void amenazaCaballo() {
+        int[][] jugadasUno = new int[8][2];
+        int[][] jugadasDos = new int[8][2];
+        int[] caballoUno = {-1, -1};
+        int[] caballoDos = {-1, -1};
+        int contador = 1;
+
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero.length; j++) {
+                if (tablero[i][j] == CB && contador==1) {
+                    caballoUno[0] = i;
+                    caballoUno[1] = j;
+                    ++contador;
+                    continue;
+                }
+                if (tablero[i][j] == CB && contador==2) {
+                    caballoDos[0] = i;
+                    caballoDos[1] = j;
+                }
+            }
+        }
+
+        if (contador == 2) {
+            jaqueCaballo(caballoUno, jugadasUno);
+            if (caballoDos[0] != -1) {
+                jaqueCaballo(caballoDos, jugadasDos);
+            }
         }
     }
 
@@ -317,5 +347,9 @@ public class Ajedrez {
             i++;
             j--;
         }
+    }
+
+    private static void jaqueCaballo(int[] caballo, int[][] jugadas) {
+        // Ver si las posiciones de los caballos coincide con la del rey.
     }
 }
