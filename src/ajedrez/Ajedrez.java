@@ -12,8 +12,6 @@ import java.util.Arrays;
 
 public class Ajedrez {
     private static int[][] tablero;
-    private static int filaRey;
-    private static int columnaRey;
 
     private static int V = 0;
     private static int PN = 11, PB = 1;
@@ -225,27 +223,6 @@ public class Ajedrez {
                 jaqueCaballo(caballoDos);
             }
         }
-    }
-
-    @Deprecated
-    private static int[] encontrarFicha(int num) {
-        int[] posiciones = new int[2];
-        switch (num){
-            case 1:
-                for (int i = 0; i < tablero.length; i++) {
-                    for (int j = 0; j < tablero.length; j++) {
-                        if (tablero[i][j] == 1) {
-                            posiciones[0] = i;
-                            posiciones[1] = j;
-                        }
-                    }
-                }
-                break;
-            case 5:
-
-        }
-
-        return posiciones;
     }
 
     private static boolean hayBloqueoFila(int[] posFicha, int[] posRey) {
